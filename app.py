@@ -73,13 +73,13 @@ div.stButton > button p { font-size: inherit !important; }
 
 /* Error message color */
 div[data-testid="stAlert"] {
-    background: #49372A !important;
+    background: #49372C !important;
     border: 1px solid #A67C52 !important;
 }
 
 div[data-testid="stAlert"] p,
 div[data-testid="stAlert"] span {
-    color: #F5E6D4 !important;
+    color: #F5E6D3 !important;
 }
 
 /* phones */
