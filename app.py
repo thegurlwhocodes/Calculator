@@ -7,7 +7,7 @@ from urllib.request import urlopen
 
 import streamlit as st
 
-st.set_page_config(page_title="Calc", layout="centered")
+st.set_page_config(page_title="Calculator", layout="centered")
 
 #theme 
 st.markdown(
