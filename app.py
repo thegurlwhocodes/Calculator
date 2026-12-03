@@ -13,38 +13,38 @@ st.set_page_config(page_title="Calc", layout="centered")
 st.markdown(
     """
 <style>
-.stApp { background: #211A16; font-family: 'Aptos Display', Aptos, sans-serif; }
-h1, h2, h3, label, p, span, li { color: #F5E6D3 !important; font-family: 'Aptos Display', Aptos, sans-serif; }
+.stApp { background: #EFE3CC; font-family: 'Aptos Display', Aptos, sans-serif; }
+h1, h2, h3, label, p, span, li { color: #4A3426 !important; font-family: 'Aptos Display', Aptos, sans-serif; }
 h1 { letter-spacing: 1px; }
 .block-container { max-width: 760px; padding-top: 2rem; }
 
 .stTabs [data-baseweb="tab-list"] { gap: 8px; border-bottom: 2px solid #A67C52; }
 .stTabs [data-baseweb="tab"] {
-    background: #49372C; border-radius: 10px 10px 0 0; padding: 8px 18px; color: #F5E6D3;
+    background: #DCC8A4; border-radius: 10px 10px 0 0; padding: 8px 18px; color: #5C4033;
 }
-.stTabs [aria-selected="true"] { background: #B98B5E !important; }
-.stTabs [aria-selected="true"] p, .stTabs [aria-selected="true"] span { color: #211A16 !important; }
+.stTabs [aria-selected="true"] { background: #7B4F2E !important; }
+.stTabs [aria-selected="true"] p, .stTabs [aria-selected="true"] span { color: #F7EEDC !important; }
 
 div.stButton > button {
     width: 100%; height: 3.4rem; border-radius: 10px; border: 2px solid #8B5E3C;
-    background: #49372C; color: #F5E6D3; font-size: 1.27rem; font-weight: 700;
+    background: #D9BF94; color: #4A3426; font-size: 1.27rem; font-weight: 700;
     box-shadow: 0 3px 0 #8B5E3C; transition: all .12s ease;
 }
-div.stButton > button:hover { background: #705139; color: #FFFFFF; border-color: #D6B58C; }
+div.stButton > button:hover { background: #E6D0A8; color: #3A2619; border-color: #6F4A2E; }
 div.stButton > button:active { background: #B98B5E; transform: translateY(2px); box-shadow: 0 1px 0 #8B5E3C; }
 
 .stTextInput input, .stNumberInput input, div[data-baseweb="select"] > div {
-    background: #30251F !important; border-radius: 10px !important; color: #F5E6D3 !important;
+    background: #F7EEDC !important; border-radius: 10px !important; color: #3A2619 !important;
     border: 2px solid #A67C52 !important; font-family: 'Aptos mono', monospace !important;
 }
 .display {
-    background: #30251F; border: 2px solid #8B5E3C; border-radius: 12px; padding: 18px 22px;
+    background: #F7EEDC; border: 2px solid #8B5E3C; border-radius: 12px; padding: 18px 22px;
     margin-bottom: 14px; box-shadow: 4px 4px 0 #8B5E3C; text-align: right;
     font-family: 'Aptos mono', monospace;
 }
-.display .sub { font-size: 1.05rem; color: #D6B58C; min-height: 1.2rem; }
+.display .sub { font-size: 1.05rem; color: #7A5C45; min-height: 1.2rem; }
 .card {
-    background: #49372C; border: 2px solid #4A3426; border-radius: 12px;
+    background: #7B4F2E; border: 2px solid #4A3426; border-radius: 12px;
     padding: 22px; text-align: center; margin-top: 12px; box-shadow: 4px 4px 0 #4A3426;
 }
 .card .big { font-size: 2.2rem; font-weight: 700; color: #F7EEDC; font-family: 'Aptos mono', monospace; }
@@ -90,7 +90,6 @@ div.stButton > button p { font-size: inherit !important; }
 """,
     unsafe_allow_html=True,
 )
-
 #calculator core
 BIN_OPS = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
