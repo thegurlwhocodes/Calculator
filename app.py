@@ -7,7 +7,7 @@ from urllib.request import urlopen
 
 import streamlit as st
 
-st.set_page_config(page_title="Calculator", layout="centered")
+st.set_page_config(page_title="Calc", layout="centered")
 
 #theme 
 st.markdown(
@@ -71,7 +71,7 @@ div.stButton > button p { font-size: inherit !important; }
     white-space: nowrap; font-family: 'Aptos mono', monospace !important; font-weight: 700;
 }
 
-/* Error message color */
+/*Error message color*/
 div[data-testid="stAlert"] {
     background: #49372C !important;
     border: 1px solid #A67C52 !important;
@@ -250,7 +250,7 @@ def get_rates():
 
 
 #UI
-st.title("Calc")
+st.title("Calculator")
 st.caption("Scientific calculator • Unit converter • Currency converter")
 
 tab_calc, tab_unit, tab_cur = st.tabs(["Calculator", "Units", "Currency"])
