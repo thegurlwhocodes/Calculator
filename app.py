@@ -71,6 +71,17 @@ div.stButton > button p { font-size: inherit !important; }
     white-space: nowrap; font-family: 'Aptos mono', monospace !important; font-weight: 700;
 }
 
+/* Error message color */
+div[data-testid="stAlert"] {
+    background: #49372C !important;
+    border: 1px solid #A67C52 !important;
+}
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span {
+    color: #F5E6D3 !important;
+}
+
 /* phones */
 @media (max-width: 640px) {
     .block-container { padding: 1rem .7rem 3rem .7rem !important; }
