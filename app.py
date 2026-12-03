@@ -7,9 +7,9 @@ from urllib.request import urlopen
 
 import streamlit as st
 
-st.set_page_config(page_title="Soft Calc", page_icon="🧮", layout="centered")
+st.set_page_config(page_title="Calculator", page_icon="", layout="centered")
 
-# ------------------------------------------------------------------ THEME ---
+#THEME
 st.markdown(
     """
 <style>
@@ -52,12 +52,11 @@ div.stButton > button:active { background: #E0D7F7; }
     unsafe_allow_html=True,
 )
 
-# --------------------------------------------------------------- CALC CORE ---
+#calc core
 BIN_OPS = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
     ast.Div: operator.truediv, ast.Pow: operator.pow, ast.Mod: operator.mod,
 }
-
 
 def make_env(deg: bool, ans: float) -> dict:
     to_r = math.radians if deg else (lambda x: x)
@@ -74,7 +73,6 @@ def make_env(deg: bool, ans: float) -> dict:
         "factorial": lambda x: math.factorial(int(x)),
         "pi": math.pi, "e": math.e, "Ans": ans,
     }
-
 
 def ev(node, env):
     if isinstance(node, ast.Expression):
@@ -103,7 +101,6 @@ def ev(node, env):
         return env[node.func.id](*[ev(a, env) for a in node.args])
     raise ValueError("Invalid expression")
 
-
 def calculate(expr: str, deg: bool, ans: float):
     s = (
         expr.replace("×", "*").replace("÷", "/").replace("−", "-")
@@ -114,14 +111,13 @@ def calculate(expr: str, deg: bool, ans: float):
     s = re.sub(r"(?<=[\d\)])\s*(?=\(|pi|Ans|[a-z]+\()", "*", s)  # 2π, 3(4+1), 2sin(30)
     return ev(ast.parse(s, mode="eval"), make_env(deg, ans))
 
-
 def fmt(x) -> str:
     if isinstance(x, float) and x.is_integer() and abs(x) < 1e15:
         return str(int(x))
     return f"{x:.12g}" if isinstance(x, float) else str(x)
 
 
-# ----------------------------------------------------------- SESSION STATE ---
+#session state
 st.session_state.setdefault("expr", "")
 st.session_state.setdefault("last", "")
 st.session_state.setdefault("ans", 0.0)
@@ -133,7 +129,6 @@ INSERT = {
     "sin": "sin(", "cos": "cos(", "tan": "tan(", "asin": "asin(", "acos": "acos(",
     "atan": "atan(", "log": "log(", "ln": "ln(", "√": "√(", "Ans": "Ans",
 }
-
 
 def press(label: str):
     st.session_state.msg = ""
@@ -162,20 +157,20 @@ def press(label: str):
         st.session_state.expr += INSERT.get(label, label)
 
 
-# --------------------------------------------------------------- CONVERTER ---
+#converter
 UNITS = {
-    "Length 📏": {"Meter": 1, "Kilometer": 1000, "Centimeter": 0.01, "Millimeter": 0.001,
+    "Length": {"Meter": 1, "Kilometer": 1000, "Centimeter": 0.01, "Millimeter": 0.001,
                   "Mile": 1609.344, "Yard": 0.9144, "Foot": 0.3048, "Inch": 0.0254},
-    "Weight ⚖️": {"Kilogram": 1, "Gram": 0.001, "Milligram": 1e-6, "Tola": 0.01166,
+    "Weight": {"Kilogram": 1, "Gram": 0.001, "Milligram": 1e-6, "Tola": 0.01166,
                   "Seer": 0.9331, "Maund": 37.3242, "Pound": 0.45359237, "Ounce": 0.0283495},
-    "Area 🗺️": {"Sq Meter": 1, "Sq Km": 1e6, "Sq Foot": 0.092903, "Sq Yard": 0.836127,
+    "Area": {"Sq Meter": 1, "Sq Km": 1e6, "Sq Foot": 0.092903, "Sq Yard": 0.836127,
                 "Marla": 25.2929, "Kanal": 505.857, "Acre": 4046.856, "Hectare": 10000},
-    "Volume 🧪": {"Liter": 1, "Milliliter": 0.001, "Cubic Meter": 1000,
+    "Volume": {"Liter": 1, "Milliliter": 0.001, "Cubic Meter": 1000,
                   "Gallon (US)": 3.78541, "Cup": 0.236588, "Fluid Ounce": 0.0295735},
-    "Speed 🚗": {"m/s": 1, "km/h": 0.277778, "mph": 0.44704, "Knot": 0.514444},
-    "Time ⏱️": {"Second": 1, "Minute": 60, "Hour": 3600, "Day": 86400, "Week": 604800,
+    "Speed": {"m/s": 1, "km/h": 0.277778, "mph": 0.44704, "Knot": 0.514444},
+    "Time": {"Second": 1, "Minute": 60, "Hour": 3600, "Day": 86400, "Week": 604800,
                 "Year": 31557600},
-    "Data 💾": {"Byte": 1, "KB": 1024, "MB": 1024**2, "GB": 1024**3, "TB": 1024**4},
+    "Data": {"Byte": 1, "KB": 1024, "MB": 1024**2, "GB": 1024**3, "TB": 1024**4},
 }
 TEMPS = ["Celsius", "Fahrenheit", "Kelvin"]
 
@@ -199,19 +194,19 @@ def get_rates():
         with urlopen("https://open.er-api.com/v6/latest/USD", timeout=6) as r:
             data = json.loads(r.read().decode())
         if data.get("result") == "success":
-            return data["rates"], "🟢 Live rates", data.get("time_last_update_utc", "")
+            return data["rates"], "Live rates", data.get("time_last_update_utc", "")
     except Exception:
         pass
-    return FALLBACK_RATES, "🟡 Offline – approximate rates (internet check karein)", ""
+    return FALLBACK_RATES, "Offline – approximate rates (internet check karein)", ""
 
 
-# ---------------------------------------------------------------------- UI ---
-st.title("🧮 Soft Calc")
+#ui
+st.title("Calculator")
 st.caption("Scientific calculator • Unit converter • Currency converter")
 
-tab_calc, tab_unit, tab_cur = st.tabs(["🔢 Calculator", "📐 Units", "💱 Currency"])
+tab_calc, tab_unit, tab_cur = st.tabs(["Calculator", "Units", "Currency"])
 
-# ---- Calculator tab
+#Calculator tab
 with tab_calc:
     top = st.columns([3, 1])
     with top[1]:
@@ -248,9 +243,9 @@ with tab_calc:
                 st.session_state.history = []
                 st.rerun()
 
-# ---- Units tab
+#units tab
 with tab_unit:
-    cat = st.selectbox("Category", list(UNITS.keys()) + ["Temperature 🌡️"])
+    cat = st.selectbox("Category", list(UNITS.keys()) + ["Temperature"])
     c1, c2, c3 = st.columns([2, 2, 2])
     if cat.startswith("Temperature"):
         names = TEMPS
@@ -273,7 +268,7 @@ with tab_unit:
         unsafe_allow_html=True,
     )
 
-# ---- Currency tab
+#currency tab
 with tab_cur:
     rates, status, updated = get_rates()
     codes = [c for c in POPULAR if c in rates] + sorted(c for c in rates if c not in POPULAR)
