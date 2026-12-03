@@ -7,14 +7,14 @@ from urllib.request import urlopen
 
 import streamlit as st
 
-st.set_page_config(page_title="Soft Calc", layout="centered")
+st.set_page_config(page_title="Calc", layout="centered")
 
-# ------------------------------------------------------------------ THEME ---
+#theme 
 st.markdown(
     """
 <style>
-.stApp { background: #EFE3CC; font-family: Georgia, 'Times New Roman', serif; }
-h1, h2, h3, label, p, span, li { color: #4A3426 !important; font-family: Georgia, 'Times New Roman', serif; }
+.stApp { background: #EFE3CC; font-family: 'Aptos Display', Aptos, sans-serif; }
+h1, h2, h3, label, p, span, li { color: #4A3426 !important; font-family: 'Aptos Display', Aptos, sans-serif; }
 h1 { letter-spacing: 1px; }
 .block-container { max-width: 760px; padding-top: 2rem; }
 
@@ -40,7 +40,7 @@ div.stButton > button:active { background: #B98B5E; transform: translateY(2px); 
 .display {
     background: #F7EEDC; border: 2px solid #8B5E3C; border-radius: 12px; padding: 18px 22px;
     margin-bottom: 14px; box-shadow: 4px 4px 0 #8B5E3C; text-align: right;
-    font-family: 'Courier New', monospace;
+    font-family: 'Aptos mono', monospace;
 }
 .display .sub { font-size: 1.05rem; color: #7A5C45; min-height: 1.2rem; }
 .card {
@@ -68,7 +68,7 @@ div.stButton > button p { font-size: inherit !important; }
 }
 .st-key-keypad div.stButton > button {
     width: 100% !important; padding: 0 !important; min-width: 0 !important;
-    white-space: nowrap; font-family: 'Courier New', monospace !important; font-weight: 700;
+    white-space: nowrap; font-family: 'Aptos mono', monospace !important; font-weight: 700;
 }
 
 /* phones */
@@ -91,12 +91,11 @@ div.stButton > button p { font-size: inherit !important; }
     unsafe_allow_html=True,
 )
 
-# --------------------------------------------------------------- CALC CORE ---
+#calculator core
 BIN_OPS = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
     ast.Div: operator.truediv, ast.Pow: operator.pow, ast.Mod: operator.mod,
 }
-
 
 def make_env(deg: bool, ans: float) -> dict:
     to_r = math.radians if deg else (lambda x: x)
@@ -105,15 +104,14 @@ def make_env(deg: bool, ans: float) -> dict:
         "sin": lambda x: math.sin(to_r(x)),
         "cos": lambda x: math.cos(to_r(x)),
         "tan": lambda x: math.tan(to_r(x)),
-        "asin": lambda x: to_d(math.asin(x)),
-        "acos": lambda x: to_d(math.acos(x)),
-        "atan": lambda x: to_d(math.atan(x)),
+        "sin⁻¹": lambda x: to_d(math.asin(x)),
+        "cos⁻¹": lambda x: to_d(math.acos(x)),
+        "tan⁻¹": lambda x: to_d(math.atan(x)),
         "sinh": math.sinh, "cosh": math.cosh, "tanh": math.tanh,
         "log": math.log10, "ln": math.log, "sqrt": math.sqrt, "abs": abs,
         "factorial": lambda x: math.factorial(int(x)),
         "pi": math.pi, "e": math.e, "Ans": ans,
     }
-
 
 def ev(node, env):
     if isinstance(node, ast.Expression):
@@ -160,7 +158,7 @@ def fmt(x) -> str:
     return f"{x:.12g}" if isinstance(x, float) else str(x)
 
 
-# ----------------------------------------------------------- SESSION STATE ---
+#session state
 st.session_state.setdefault("expr", "")
 st.session_state.setdefault("last", "")
 st.session_state.setdefault("ans", 0.0)
@@ -169,10 +167,9 @@ st.session_state.setdefault("msg", "")
 
 INSERT = {
     "x²": "^2", "xʸ": "^", "n!": "!", "1/x": "1/(", "±": "-(", "EXP": "×10^(",
-    "sin": "sin(", "cos": "cos(", "tan": "tan(", "asin": "asin(", "acos": "acos(",
-    "atan": "atan(", "log": "log(", "ln": "ln(", "√": "√(", "Ans": "Ans",
+    "sin": "sin(", "cos": "cos(", "tan": "tan(", "sin⁻¹": "sin⁻¹(", "cos⁻¹": "cos⁻¹(",
+    "tan⁻¹": "tan⁻¹(", "log": "log(", "ln": "ln(", "√": "√(", "Ans": "Ans",
 }
-
 
 def press(label: str):
     st.session_state.msg = ""
@@ -201,7 +198,7 @@ def press(label: str):
         st.session_state.expr += INSERT.get(label, label)
 
 
-# --------------------------------------------------------------- CONVERTER ---
+#converter
 UNITS = {
     "Length": {"Meter": 1, "Kilometer": 1000, "Centimeter": 0.01, "Millimeter": 0.001,
                   "Mile": 1609.344, "Yard": 0.9144, "Foot": 0.3048, "Inch": 0.0254},
@@ -218,7 +215,6 @@ UNITS = {
 }
 TEMPS = ["Celsius", "Fahrenheit", "Kelvin"]
 
-
 def convert_temp(v, a, b):
     c = v if a == "Celsius" else (v - 32) * 5 / 9 if a == "Fahrenheit" else v - 273.15
     return c if b == "Celsius" else c * 9 / 5 + 32 if b == "Fahrenheit" else c + 273.15
@@ -230,7 +226,6 @@ FALLBACK_RATES = {
     "QAR": 3.64, "KWD": 0.307, "BDT": 110.0, "MYR": 4.7,
 }
 POPULAR = ["USD", "PKR", "EUR", "GBP", "AED", "SAR", "INR", "CNY", "JPY", "CAD", "AUD"]
-
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def get_rates():
@@ -244,13 +239,13 @@ def get_rates():
     return FALLBACK_RATES, "Offline - approximate rates (check your internet connection)", ""
 
 
-# ---------------------------------------------------------------------- UI ---
-st.title("Soft Calc")
+#UI
+st.title("Calc")
 st.caption("Scientific calculator • Unit converter • Currency converter")
 
 tab_calc, tab_unit, tab_cur = st.tabs(["Calculator", "Units", "Currency"])
 
-# ---- Calculator tab
+#calculator tab
 with tab_calc:
     st.toggle("Degrees (turn off for Radians)", value=True, key="deg")
     st.markdown(
@@ -264,7 +259,7 @@ with tab_calc:
 
     rows = [
         ["sin", "cos", "tan", "log", "ln", "√"],
-        ["asin", "acos", "atan", "x²", "xʸ", "n!"],
+        ["sin⁻¹", "cos⁻¹", "tan⁻¹", "x²", "xʸ", "n!"],
         ["(", ")", "π", "e", "%", "÷"],
         ["7", "8", "9", "×", "C", "⌫"],
         ["4", "5", "6", "−", "Ans", "1/x"],
@@ -286,7 +281,7 @@ with tab_calc:
                 st.session_state.history = []
                 st.rerun()
 
-# ---- Units tab
+#units tab
 with tab_unit:
     cat = st.selectbox("Category", list(UNITS.keys()) + ["Temperature"])
     c1, c2, c3 = st.columns([2, 2, 2])
@@ -311,7 +306,7 @@ with tab_unit:
         unsafe_allow_html=True,
     )
 
-# ---- Currency tab
+#Currency tab
 with tab_cur:
     rates, status, updated = get_rates()
     codes = [c for c in POPULAR if c in rates] + sorted(c for c in rates if c not in POPULAR)
