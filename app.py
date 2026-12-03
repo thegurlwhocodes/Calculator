@@ -50,7 +50,6 @@ div.stButton > button:active { background: #5A4D94; }
 """,
     unsafe_allow_html=True,
 )
-
 # --------------------------------------------------------------- CALC CORE ---
 BIN_OPS = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
