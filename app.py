@@ -79,7 +79,7 @@ div[data-testid="stAlert"] {
 
 div[data-testid="stAlert"] p,
 div[data-testid="stAlert"] span {
-    color: #F5E6D3 !important;
+    color: #8B3A32 !important;
 }
 
 /* phones */
